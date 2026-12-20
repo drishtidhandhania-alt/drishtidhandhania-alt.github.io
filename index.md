@@ -19,7 +19,7 @@ permalink: /
   {% include project-board.html card_heading="h3" %}
 </section>
 
-<script src="{{ '/assets/js/board.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/board.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 
 <section id="experience" class="page-section" aria-labelledby="experience-title">
   <h2 id="experience-title">Flight plan</h2>
