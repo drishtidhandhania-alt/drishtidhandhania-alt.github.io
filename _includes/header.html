@@ -1,24 +1,21 @@
+{% if page.url == '/' %}
+  {% assign nav_work = '#work' %}
+  {% assign nav_experience = '#experience' %}
+  {% assign nav_contact = '#contact' %}
+{% else %}
+  {% assign nav_work = '/#work' | relative_url %}
+  {% assign nav_experience = '/experience/' | relative_url %}
+  {% assign nav_contact = '/contact/' | relative_url %}
+{% endif %}
+
 <header class="site-header">
   <div class="site-header__inner">
-    <a class="site-wordmark" href="{{ '/' | relative_url }}" aria-label="Drishti Dhandhania — Home">
-      <span class="site-wordmark__mark" aria-hidden="true">DD</span>
-      <span>DRISHTI DHANDHANIA</span>
-    </a>
-
-    {% if page.url == '/' %}
-      {% assign nav_about = '#about' %}
-      {% assign nav_experience = '#work-experience' %}
-      {% assign nav_contact = '#contact' %}
-    {% else %}
-      {% assign nav_about = '/about/' | relative_url %}
-      {% assign nav_experience = '/experience/' | relative_url %}
-      {% assign nav_contact = '/contact/' | relative_url %}
-    {% endif %}
+    <a class="site-wordmark" href="{{ '/' | relative_url }}">Drishti Dhandhania</a>
 
     <nav class="site-nav" aria-label="Main navigation">
-      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
-      <a href="{{ nav_about }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
-      <a href="{{ nav_experience }}"{% if page.url == '/experience/' %} aria-current="page"{% endif %}>Work Experience</a>
+      <a href="{{ nav_work }}">Work</a>
+      <a href="{{ nav_experience }}"{% if page.url == '/experience/' %} aria-current="page"{% endif %}>Experience</a>
+      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
       <a href="{{ nav_contact }}"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Contact</a>
     </nav>
   </div>

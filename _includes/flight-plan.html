@@ -1,0 +1,63 @@
+{% assign role_heading_tag = include.role_heading | default: "h3" %}
+
+<div class="flight-plan">
+  <div class="flight-plan__axis" aria-hidden="true">
+    <span class="flight-plan__years"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span></span>
+  </div>
+
+  <ol class="flight-plan__rows">
+    <li class="flight flight--kargo flight--open" style="--from: 6; --to: 7;">
+      <div class="flight__label">
+        <{{ role_heading_tag }} class="flight__role">Product Lead, Karlo</{{ role_heading_tag }}>
+        <p class="flight__meta">Kargo, <time datetime="2026">2026</time> to present</p>
+        <p class="flight__line">Runs the feedback loop that turns customer issues into Karlo's product priorities.</p>
+      </div>
+      <div class="flight__track" aria-hidden="true"><span class="flight__bar"></span></div>
+    </li>
+
+    <li class="flight flight--kargo" style="--from: 6; --to: 7;">
+      <div class="flight__label">
+        <{{ role_heading_tag }} class="flight__role">MBA Product Intern</{{ role_heading_tag }}>
+        <p class="flight__meta">Kargo, <time datetime="2026">2026</time></p>
+        <p class="flight__line">Joined the Karlo launch team and redesigned how customers get help inside the product.</p>
+      </div>
+      <div class="flight__track" aria-hidden="true"><span class="flight__bar"></span></div>
+    </li>
+
+    <li class="flight flight--kargo" style="--from: 4; --to: 6;">
+      <div class="flight__label">
+        <{{ role_heading_tag }} class="flight__role">Product Operations Lead, Platform &amp; Support</{{ role_heading_tag }}>
+        <p class="flight__meta">Kargo, <time datetime="2024">2024</time> to <time datetime="2025">2025</time></p>
+        <p class="flight__line">Brought AI creative analytics into client work and automated performance reporting.</p>
+      </div>
+      <div class="flight__track" aria-hidden="true"><span class="flight__bar"></span></div>
+    </li>
+
+    <li class="flight flight--kargo" style="--from: 3; --to: 5;">
+      <div class="flight__label">
+        <{{ role_heading_tag }} class="flight__role">Senior Campaign Manager, Paid Social</{{ role_heading_tag }}>
+        <p class="flight__meta">Kargo, <time datetime="2023">2023</time> to <time datetime="2024">2024</time></p>
+        <p class="flight__line">Ran Meta and TikTok campaigns and rebuilt client demos around what new users needed.</p>
+      </div>
+      <div class="flight__track" aria-hidden="true"><span class="flight__bar"></span></div>
+    </li>
+
+    <li class="flight flight--vidmob" style="--from: 2; --to: 4;">
+      <div class="flight__label">
+        <{{ role_heading_tag }} class="flight__role">Senior Strategist, Product Adoption &amp; Creative Analytics</{{ role_heading_tag }}>
+        <p class="flight__meta">VidMob, <time datetime="2022">2022</time> to <time datetime="2023">2023</time></p>
+        <p class="flight__line">Worked with Product and Engineering to prioritize and pilot customer-facing analytics features.</p>
+      </div>
+      <div class="flight__track" aria-hidden="true"><span class="flight__bar"></span></div>
+    </li>
+
+    <li class="flight flight--vidmob" style="--from: 1; --to: 3;">
+      <div class="flight__label">
+        <{{ role_heading_tag }} class="flight__role">Strategist, Product Insights &amp; Creative Analytics</{{ role_heading_tag }}>
+        <p class="flight__meta">VidMob, <time datetime="2021">2021</time> to <time datetime="2022">2022</time></p>
+        <p class="flight__line">Interviewed customers and watched their workflows to find what blocked adoption.</p>
+      </div>
+      <div class="flight__track" aria-hidden="true"><span class="flight__bar"></span></div>
+    </li>
+  </ol>
+</div>

@@ -1,29 +1,23 @@
-<div class="about-layout">
-  <div class="about-layout__copy">
+{% assign education_heading_tag = include.education_heading | default: "h2" %}
+{% assign school_heading_tag = include.school_heading | default: "h3" %}
+
+<div class="about-copy">
     <div class="prose">
       <p>
-        My work sits at the intersection of customer insight, data, and product, understanding where people get stuck and turning that insight into better experiences.
+        Five years in ad tech, from managing enterprise brand accounts to building product. Now Product Lead for Karlo, Kargo's self-serve AI ad platform for small businesses. I own how customers get help inside it: an AI assistant, the support flow, and a Claude agent I built to triage tickets.
       </p>
 
       <p>
-        At VidMob, a creative analytics company, I ran 70+ customer interviews and partnered with Product and Engineering to pilot seven new features. At Kargo, I moved from managing $3M+ a month in ad campaigns into product operations. This summer, I joined the launch team for Karlo, Kargo's agentic ad platform, and designed how customers get help inside the product. I now work on it part-time as a Product Lead.
-      </p>
-
-      <p>
-        I studied econometrics at NYU, where I worked in a research lab on AI-driven election forecasting models. At Haas, I'm VP of Careers for the Tech Club.
-      </p>
-
-      <p>
-        Outside work, I'm building FitCircle, a social fitness app that helps friends keep each other showing up. It's also why I'm drawn to health and wellness products.
+        At VidMob and Kargo, I worked closest to the customer and turned what they told me into features Product shipped. I'm finishing my MBA at Berkeley Haas, where I lead careers for the Tech Club and run vibe-coding workshops for Berkeley's builders.
       </p>
     </div>
 
     <section class="education" aria-labelledby="education-title">
-      <h3 class="education__heading" id="education-title">Education</h3>
+      <{{ education_heading_tag }} class="education__heading" id="education-title">Education</{{ education_heading_tag }}>
       <ul class="education-list">
         <li class="education-row">
           <div class="education-row__details">
-            <h4 class="education-row__school">University of California, Berkeley, Haas School of Business</h4>
+            <{{ school_heading_tag }} class="education-row__school">University of California, Berkeley, Haas School of Business</{{ school_heading_tag }}>
             <p class="education-row__degree">Master of Business Administration</p>
             <p class="education-row__honors">VP of Careers, Haas Tech Club · Certification in ML/AI · Merit Scholarship</p>
           </div>
@@ -31,7 +25,7 @@
         </li>
         <li class="education-row">
           <div class="education-row__details">
-            <h4 class="education-row__school">New York University</h4>
+            <{{ school_heading_tag }} class="education-row__school">New York University</{{ school_heading_tag }}>
             <p class="education-row__degree">Bachelor of Arts in Econometrics; Minor in Business Studies</p>
             <p class="education-row__honors">University Honors Scholar</p>
           </div>
@@ -39,16 +33,4 @@
         </li>
       </ul>
     </section>
-  </div>
-
-  <figure class="about-portrait">
-    <img
-      src="{{ '/assets/images/drishti-dhandhania.webp' | relative_url }}"
-      alt="Portrait of Drishti Dhandhania"
-      width="800"
-      height="1200"
-      loading="lazy"
-      decoding="async"
-    >
-  </figure>
 </div>

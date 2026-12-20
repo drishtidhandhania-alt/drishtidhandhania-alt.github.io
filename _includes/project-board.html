@@ -1,0 +1,58 @@
+{% assign lane_heading_tag = include.lane_heading | default: "h3" %}
+{% assign card_heading_tag = include.card_heading | default: "h4" %}
+
+<div class="board">
+  <section class="lane" aria-labelledby="lane-live">
+    <{{ lane_heading_tag }} class="lane__title" id="lane-live">Live <span class="lane__count">1 project</span></{{ lane_heading_tag }}>
+
+    <article class="proof" id="karlo-help" aria-labelledby="karlo-help-title">
+      <p class="proof__slug"><span class="proof__variant">Variant A</span> <span class="status status--live">Live</span></p>
+      <{{ card_heading_tag }} class="proof__title" id="karlo-help-title">Karlo in-product help</{{ card_heading_tag }}>
+      <dl class="proof__fields">
+        <div><dt>Hypothesis</dt><dd>Customers will send complete help requests if asking takes four plain choices instead of a long form.</dd></div>
+        <div><dt>What I built</dt><dd>A help flow inside Karlo with four plain options in place of the enterprise form.</dd></div>
+        <div><dt>What I learned</dt><dd>A shorter path brought in more complete requests, not fewer.</dd></div>
+      </dl>
+      <p class="proof__result"><span class="proof__result-label">Result</span> Complete requests rose from 40% to 90%+.</p>
+    </article>
+  </section>
+
+  <section class="lane" aria-labelledby="lane-test">
+    <{{ lane_heading_tag }} class="lane__title" id="lane-test">In test <span class="lane__count">2 projects</span></{{ lane_heading_tag }}>
+
+    <article class="proof" id="support-agent" aria-labelledby="support-agent-title">
+      <p class="proof__slug"><span class="proof__variant">Variant B</span> <span class="status status--test">In test</span></p>
+      <{{ card_heading_tag }} class="proof__title" id="support-agent-title">AI support agent</{{ card_heading_tag }}>
+      <dl class="proof__fields">
+        <div><dt>Hypothesis</dt><dd>An agent that asks follow-up questions can hand Support a complete request.</dd></div>
+        <div><dt>What I built</dt><dd>A prototype agent in Zendesk that asks follow-up questions and routes the request.</dd></div>
+        <div><dt>What I learned</dt><dd>It pulled wrong answers from other products' help articles until I limited it to Karlo content.</dd></div>
+      </dl>
+    </article>
+
+    <article class="proof proof--compact" id="fitcircle" aria-labelledby="fitcircle-title">
+      <p class="proof__slug"><span class="proof__variant">Variant C</span> <span class="status status--test">In test</span></p>
+      <{{ card_heading_tag }} class="proof__title" id="fitcircle-title">FitCircle</{{ card_heading_tag }}>
+      <dl class="proof__fields">
+        <div><dt class="visually-hidden">Hypothesis</dt><dd>Friends show up when they can see who's going.</dd></div>
+        <div><dt class="visually-hidden">What I built</dt><dd>A clickable prototype for private workout circles.</dd></div>
+        <div><dt class="visually-hidden">What I learned</dt><dd>Planning wasn't the problem. Follow-through was.</dd></div>
+      </dl>
+    </article>
+  </section>
+
+  <section class="lane" aria-labelledby="lane-ended">
+    <{{ lane_heading_tag }} class="lane__title" id="lane-ended">Test ended <span class="lane__count">1 project</span></{{ lane_heading_tag }}>
+
+    <article class="proof" id="analytics-pilot" aria-labelledby="analytics-pilot-title">
+      <p class="proof__slug"><span class="proof__variant">Variant D</span> <span class="status status--ended">Test ended</span></p>
+      <{{ card_heading_tag }} class="proof__title" id="analytics-pilot-title">AI creative analytics pilot</{{ card_heading_tag }}>
+      <dl class="proof__fields">
+        <div><dt>Hypothesis</dt><dd>An AI creative analytics tool works better when a strategist reviews what it finds.</dd></div>
+        <div><dt>What I built</dt><dd>A two-month pilot with a retail client that paired an AI analytics tool's findings with strategist review.</dd></div>
+        <div><dt>What I learned</dt><dd>The approach held up beyond one client, and Kargo rolled it out to every managed-service client.</dd></div>
+      </dl>
+      <p class="proof__result"><span class="proof__result-label">Result</span> The client's return on ad spend rose 30%.</p>
+    </article>
+  </section>
+</div>
