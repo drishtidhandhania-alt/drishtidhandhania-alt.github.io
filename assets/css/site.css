@@ -188,6 +188,14 @@ img {
   max-width: 62rem;
 }
 
+.intro__label {
+  margin-bottom: 0.9rem;
+  color: var(--ink-soft);
+  font-size: clamp(0.9375rem, 1.6vw, 1.0625rem);
+  font-stretch: 90%;
+  font-weight: 600;
+}
+
 .intro__name {
   font-size: clamp(2.75rem, 9vw, 7rem);
   font-stretch: 125%;
@@ -237,37 +245,15 @@ img {
   font-size: 0.9375rem;
 }
 
-.board {
+/* One card per screen. The side marker (A to D) tracks the card in view. */
+
+.reel__cards {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.75rem;
+  gap: 1.25rem;
 }
 
-.lane {
-  display: grid;
-  align-content: start;
-  gap: 1rem;
-  min-width: 0;
-}
-
-.lane__title {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid rgb(255 255 255 / 30%);
-  color: var(--proof);
-  font-size: 1.0625rem;
-  font-stretch: 112%;
-  font-weight: 700;
-}
-
-.lane__count {
-  color: var(--mat-text);
-  font-size: 0.8125rem;
-  font-stretch: 100%;
-  font-weight: 400;
+.reel-nav {
+  display: none;
 }
 
 .proof {
@@ -314,6 +300,12 @@ img {
 .status--live { color: var(--live); }
 .status--test { color: var(--test); }
 .status--ended { color: var(--ended); }
+.status--scaled { color: var(--rose); }
+
+.status--scaled::before {
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
 
 .status--test::before {
   background: transparent;
@@ -762,17 +754,131 @@ img {
   min-height: 2.75rem;
 }
 
-/* Wider screens: the board becomes three lanes */
+/* Wider screens: each card gets its own screen and snaps gently into place */
 
-@media (min-width: 900px) {
-  .board {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
+@media (min-width: 768px) {
+  .reel {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
+    gap: clamp(1rem, 3vw, 2.5rem);
+  }
+
+  .reel-nav {
+    position: sticky;
+    top: calc(50svh - 7rem);
+    display: block;
+    align-self: start;
+    margin-top: calc(50svh - 7rem);
+  }
+
+  .reel-nav__list {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .reel-nav__list::before {
+    position: absolute;
+    inset: 1rem auto 1rem 50%;
+    width: 1px;
+    background: rgb(255 255 255 / 35%);
+    content: "";
+  }
+
+  .reel-nav__link {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgb(255 255 255 / 55%);
+    color: var(--mat-text);
+    background: var(--mat);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .reel-nav__link:hover {
+    border-color: var(--proof);
+    color: var(--proof);
+  }
+
+  .reel-nav__link[aria-current] {
+    border-color: var(--proof);
+    color: var(--mat);
+    background: var(--proof);
+  }
+
+  .reel__cards {
+    gap: 0;
+  }
+
+  .reel__slide {
+    display: grid;
+    place-items: center;
+    min-height: 88svh;
+    padding-block: 1.5rem;
+  }
+
+  .reel .proof {
+    width: min(100%, 50rem);
+    gap: 1.25rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    scroll-margin-top: 6svh;
+  }
+
+  .reel .proof__slug {
+    padding-bottom: 0.9rem;
+    font-size: 0.9375rem;
+  }
+
+  .reel .proof__title {
+    font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+    line-height: 1.1;
+  }
+
+  .reel .proof__fields {
+    gap: 1.1rem;
+  }
+
+  .reel .proof__fields dt {
+    font-size: 0.875rem;
+  }
+
+  .reel .proof__fields dd {
+    font-size: 1.125rem;
+  }
+
+  .reel .proof__result {
+    padding: 0.9rem 1.1rem;
+    font-size: 1.125rem;
+  }
+
+  .reel .proof--compact .proof__fields div {
+    font-size: 1.125rem;
+  }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-snap-type: y proximity;
+  }
+
+  .reel__slide {
+    scroll-snap-align: center;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .reel-nav__link {
+    transition: none;
   }
 }
