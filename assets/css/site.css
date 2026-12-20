@@ -768,7 +768,7 @@ img {
     top: calc(50svh - 7rem);
     display: block;
     align-self: start;
-    margin-top: calc(50svh - 7rem);
+    margin-top: 2rem;
   }
 
   .reel-nav__list {
@@ -820,8 +820,7 @@ img {
   .reel__slide {
     display: grid;
     place-items: center;
-    min-height: 88svh;
-    padding-block: 1.5rem;
+    padding-block: clamp(1.25rem, 3vh, 2rem);
   }
 
   .reel .proof {
